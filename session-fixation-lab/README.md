@@ -27,7 +27,7 @@ python run.py --profile rotate_no_invalidate --port # Specify port number here #
 python run.py --profile secure     --port #Specify port number here     # third terminal 
 ```
 
-Open **http://localhost:5000** (use `localhost`, not `127.0.0.1`).
+Open **http://localhost:your_port_number** (use `localhost`, not `127.0.0.1`).
 Demo login: `alice` / `located in app/users.py`. For the 6-digit code run `python tools/totp_now.py alice`
 The red/green banner shows the active profile, the current **session fingerprint**
 (SHA-256 of the ID, first 10 hex chars), and the auth level. With rotation on you can watch
@@ -56,12 +56,12 @@ For purposes of the demonstration we are going to run with three profiles specif
 ## Example Attack
 ```bash
 # Terminal 1
-python run.py --profile vulnerable --port 5000
+python run.py --profile vulnerable --port your_port_number
 # Terminal 2: you play the attacker
-python -m attacks.live_fixation --port 5000 --profile vulnerable
+python -m attacks.live_fixation --port your_port_number --profile vulnerable
 ```
 After running these two commands on separate terminals (First Command starts the application via LocalHost, Second is from the attacker side)
-1. The script prints a link like `http://localhost:5000/login?sid=…`.
+1. The script prints a link like `http://localhost:your_port_number/login?sid=…`.
 2. Open it in a **private window** (the victim) and log in as alice + TOTP.
 3. Press Enter in Terminal 2: the attacker is now on alice's dashboard.
 
