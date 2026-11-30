@@ -90,14 +90,3 @@ In-memory store (single process, lost on restart). No CSRF tokens. The OTP brute
 shows that guessing is *unbounded* and estimates time to success; it doesn't actually exhaust
 10⁶ codes. Real-time phishing relays defeat TOTP regardless of these controls (needs
 phishing-resistant MFA such as WebAuthn, which is out of scope).
-
-## References
-
-1. M. Kolšek, *Session Fixation Vulnerability in Web-based Applications*, ACROS Security, 2002.
-2. OWASP, *Session Management Cheat Sheet*. https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-3. OWASP, *Multifactor Authentication Cheat Sheet*. https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
-4. MITRE, *CWE-384: Session Fixation*. https://cwe.mitre.org/data/definitions/384.html
-5. D. M'Raihi et al., *RFC 6238: TOTP*, IETF, 2011. https://datatracker.ietf.org/doc/html/rfc6238
-6. A. Barth, *RFC 6265: HTTP State Management Mechanism*, IETF, 2011. https://datatracker.ietf.org/doc/html/rfc6265
-7. NIST, *SP 800-63B: Digital Identity Guidelines, Authentication*. https://pages.nist.gov/800-63-3/sp800-63b.html
-8. Python docs, *secrets: Generate secure random numbers*. https://docs.python.org/3/library/secrets.html
