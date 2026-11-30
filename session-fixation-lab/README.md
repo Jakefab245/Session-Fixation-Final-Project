@@ -53,7 +53,7 @@ Defined in [`app/config.py`](app/config.py). Each is one combination of flags.
 For purposes of the demonstration we are going to run with three profiles specifically ("Secure", "Vulnerable", and "Rotate_no_Invalidate")
 ---
 
-## Live demo (for the presentation)
+## Example Attack
 ```bash
 # Terminal 1
 python run.py --profile vulnerable --port 5000
