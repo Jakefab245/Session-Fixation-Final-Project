@@ -1,16 +1,3 @@
-"""
-Routes: login (password) -> MFA (TOTP) -> dashboard / transfer / logout.
-
-Authentication state machine (Mechanism M2), stored server-side in g.sess:
-
-    anonymous --(password ok)--> "password" --(TOTP ok)--> "mfa"
-        ^                             |                       |
-        +----------(logout / too many OTP failures / timeout)-+
-
-Each arrow that raises privilege is a point where the session ID must be
-rotated (OWASP: "renew the session ID after any privilege level change").
-"""
-
 import functools
 import hashlib
 
@@ -27,7 +14,6 @@ bp = Blueprint("main", __name__)
 def sec(key):
     return current_app.config["SEC"][key]
 
-
 def rotate_session_id():
     """M1 core: give the (soon to be) privileged session a fresh ID."""
     g.sid = current_app.store.rotate(g.sid, invalidate_old=sec("INVALIDATE_OLD_ON_ROTATE"))
@@ -38,14 +24,10 @@ def destroy_session():
     if sec("SERVER_SIDE_LOGOUT"):
         current_app.store.destroy(g.sid)    # the ID is now worthless everywhere
     else:
-        # MISUSE: only the browser forgets the cookie. A copy of the ID held by
-        # anyone else (attacker, proxy log, shared PC) keeps working.
         pass
     g.sid_cleared = True
 
 
-# Messages live in the server-side session (Flask's built-in flash() would
-# need Flask's *client-side* signed-cookie session, a second session system).
 NOTICES = {"locked": "Too many incorrect codes. Please sign in again.",
            "logout": "Signed out."}
 
@@ -56,11 +38,11 @@ def flash(msg):
 
 def sid_fingerprint(sid):
     # Shown in the UI so you can watch rotation happen without printing the
-    # raw ID into HTML (which would defeat HttpOnly).
     return hashlib.sha256(sid.encode()).hexdigest()[:10]
 
 
 @bp.app_context_processor
+#Injects the global variables into the proided HTML templates located within the templates folder.
 def inject_globals():
     return dict(profile=current_app.config["PROFILE_NAME"], flags=current_app.config["SEC"],
                 sid_fp=sid_fingerprint(g.sid) if "sid" in g else None,
@@ -76,9 +58,6 @@ def login_required(view):
         if sec("MFA_GATE"):
             ok = g.sess.get("auth_level") == "mfa"
         else:
-            # MISUSE: "is somebody logged in?" instead of "did they finish
-            # every factor?" -> an attacker with only the password can skip
-            # /mfa by browsing straight to /dashboard.
             ok = "user" in g.sess
         if not ok:
             return redirect(url_for("main.login"))
@@ -93,17 +72,15 @@ def index():
         return redirect(url_for("main.dashboard"))
     return redirect(url_for("main.login"))
 
-
+#Login route handling GET and POST requests.
 @bp.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "GET":
         return render_template("login.html")
-
     username = request.form.get("username", "")
     if not check_password(username, request.form.get("password", "")):
         flash("Invalid username or password.")
         return render_template("login.html"), 401
-
     # Authenticate first, then rotate (common real-world ordering). With
     # INVALIDATE_OLD_ON_ROTATE=False this ordering leaks the authenticated
     # state to the old ID - see profile rotate_no_invalidate.
@@ -162,7 +139,7 @@ def transfer():
     """The asset an attacker actually wants: moving money out of the account."""
     user = current_app.users[g.sess["user"]]
     try:
-        amount = int(request.form.get("amount", "0"))
+        amount = int(request.form.get("amount", "0")) # Convert the amount to an integer, defaults to 0
     except ValueError:
         abort(400)
     to = request.form.get("to", "")
@@ -178,8 +155,3 @@ def transfer():
 def logout():
     destroy_session()
     return redirect(url_for("main.login", m="logout"))
-
-
-@bp.get("/healthz")
-def healthz():
-    return {"profile": current_app.config["PROFILE_NAME"], "sessions": len(current_app.store)}

@@ -2,8 +2,7 @@
 
 A small banking-style web app ("TrustBank") with **password + TOTP login**, built so that
 every session-security control can be switched on or off. The same code runs in a
-**vulnerable** state, a **secure** state, and several "plausible but wrong" states in between, and
-an attack harness runs **9 attacks against every state** to show which control stops which attack.
+**vulnerable** state, a **secure** state, and several "plausible but wrong" states in between. 
 
 > Course project, Team 1. Security mechanisms: **M1** session-ID lifecycle management (primary),
 > **M2** MFA authentication state machine, **M3** cookie hardening.
@@ -17,20 +16,19 @@ python -m venv .venv && source .venv/bin/activate           # Windows: .venv\Scr
 pip install -r requirements.txt
 
 python -m attacks.run_matrix                                 # attack × profile comparison table
-python -m attacks.run_matrix --ablation                      # secure minus one control at a time
-python -m attacks.run_matrix --trace fixation_url            # step-by-step attack trace, every profile
 pytest -q                             # 21 tests: secure blocks everything; each weak profile breaks
 ```
 
 Run the web app in a browser:
 
 ```bash
-python run.py --profile vulnerable --port 5000
-python run.py --profile secure     --port 5001     # second terminal
+python run.py --profile vulnerable --port #Specify port number after the --port flag
+python run.py --profile rotate_no_invalidate --port # Specify port number here #second terminal
+python run.py --profile secure     --port #Specify port number here     # third terminal 
 ```
 
 Open **http://localhost:5000** (use `localhost`, not `127.0.0.1`).
-Demo login: `alice` / `correct-horse-battery`. For the 6-digit code run `python tools/totp_now.py alice`
+Demo login: `alice` / `located in app/users.py`. For the 6-digit code run `python tools/totp_now.py alice`
 The red/green banner shows the active profile, the current **session fingerprint**
 (SHA-256 of the ID, first 10 hex chars), and the auth level. With rotation on you can watch
 the fingerprint change after the password step and again after MFA.
@@ -56,8 +54,6 @@ For purposes of the demonstration we are going to run with three profiles specif
 ---
 
 ## Live demo (for the presentation)
-
-
 ```bash
 # Terminal 1
 python run.py --profile vulnerable --port 5000

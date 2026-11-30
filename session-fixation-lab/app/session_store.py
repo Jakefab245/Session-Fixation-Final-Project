@@ -1,14 +1,3 @@
-"""
-Server-side session store and session-ID generators  (Mechanism M1).
-
-Why server-side? Flask's default session is a *signed client-side cookie*:
-there is no server record to fixate, rotate or revoke, so the classic
-fixation attack (Kolsek 2002) does not map onto it cleanly. Real deployments
-that keep state on the server (Flask-Session, PHP, Java EE, Express
-express-session) identify a session by an opaque ID in a cookie - that is the
-model we implement here so the mechanism is visible line by line.
-"""
-
 import random
 import secrets
 import threading

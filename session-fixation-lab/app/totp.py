@@ -1,9 +1,3 @@
-"""
-Minimal TOTP (RFC 6238) built directly on HMAC-SHA1 (RFC 4226), so the
-second factor uses only primitives covered in class (HMAC) instead of a
-black-box library. Compatible with Google Authenticator / Authy.
-"""
-
 import base64
 import hashlib
 import hmac

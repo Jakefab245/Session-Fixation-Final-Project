@@ -1,10 +1,3 @@
-"""
-Regression tests: the secure profile blocks every attack, and every attack
-is shown to work against at least one weaker profile (so the test suite
-proves each mechanism is *necessary*, not just present).
-
-    pytest -q
-"""
 import pytest
 
 from app import create_app, totp
