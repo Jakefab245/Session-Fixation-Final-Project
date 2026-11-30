@@ -13,7 +13,7 @@
   <form method="post" action="{{ url_for('main.transfer') }}">
     <div class="row">
       <div><label for="to">Recipient</label><input id="to" name="to" required></div>
-      <div><label for="amount">Amount ($)</label><input id="amount" name="amount" type="number" min="1" required></div>
+      <div><label for="amount">Amount ($)</label><input id="amount" name="amount" type="number" min="1" max="{{ user.balance }}" required></div>
     </div>
     <button type="submit">Send</button>
   </form>
