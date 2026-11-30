@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Session Lab{% endblock %} · {{ profile }}</title>
+<style>
+  :root { --ok:#1a7f37; --bad:#cf222e; --ink:#1f2328; --muted:#656d76; --line:#d0d7de; --bg:#f6f8fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:var(--bg); }
+  .banner { padding:10px 20px; color:#fff; font-weight:600; display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  .banner.secure { background:var(--ok); } .banner.weak { background:var(--bad); }
+  .banner code { background:rgba(255,255,255,.18); padding:1px 6px; border-radius:4px; font-weight:500; }
+  main { max-width:760px; margin:32px auto; padding:0 20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:24px; margin-bottom:20px; }
+  h1 { font-size:22px; margin:0 0 16px; } h2 { font-size:16px; margin:0 0 12px; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  button { margin-top:16px; padding:8px 16px; border:0; border-radius:6px; background:var(--ink); color:#fff; font:inherit; cursor:pointer; }
+  .notice { padding:10px 14px; border-radius:6px; background:#fff8c5; border:1px solid #d4a72c; margin-bottom:16px; }
+  table.flags { width:100%; border-collapse:collapse; font-size:13px; }
+  table.flags td { padding:4px 8px; border-bottom:1px solid var(--line); }
+  .on { color:var(--ok); font-weight:600; } .off { color:var(--bad); font-weight:600; }
+  .muted { color:var(--muted); font-size:13px; }
+  .row { display:flex; gap:12px; } .row > * { flex:1; }
+</style>
+</head>
+<body>
+<div class="banner {{ 'secure' if profile.startswith('secure') else 'weak' }}">
+  <span>Profile: <code>{{ profile }}</code></span>
+  <span>Session fingerprint: <code>{{ sid_fp }}</code></span>
+  <span>Auth level: <code>{{ auth_level or 'anonymous' }}</code></span>
+</div>
+<main>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

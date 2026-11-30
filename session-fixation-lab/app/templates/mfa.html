@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Verify{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Enter your 6-digit code</h1>
+  <p>Signed in as <strong>{{ username }}</strong>. Open your authenticator app.</p>
+  <form method="post" action="{{ url_for('main.mfa') }}">
+    <label for="code">Authentication code</label>
+    <input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required autofocus>
+    <button type="submit">Verify</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Sign in to TrustBank</h1>
+  <form method="post" action="{{ url_for('main.login') }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Continue</button>
+  </form>
+  <p class="muted">Demo users: <code>alice</code>, <code>bob</code></p>
+</div>
+{% endblock %}

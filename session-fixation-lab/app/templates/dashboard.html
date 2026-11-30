@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Welcome, {{ username }}</h1>
+  <div class="row">
+    <div><div class="muted">Balance</div><div style="font-size:28px;font-weight:700">${{ "{:,}".format(user.balance) }}</div></div>
+    <div><div class="muted">SSN (last 4)</div><div style="font-size:28px;font-weight:700">•••–••–{{ user.ssn_last4 }}</div></div>
+  </div>
+</div>
+<div class="card">
+  <h2>Send money</h2>
+  <form method="post" action="{{ url_for('main.transfer') }}">
+    <div class="row">
+      <div><label for="to">Recipient</label><input id="to" name="to" required></div>
+      <div><label for="amount">Amount ($)</label><input id="amount" name="amount" type="number" min="1" required></div>
+    </div>
+    <button type="submit">Send</button>
+  </form>
+</div>
+<form method="post" action="{{ url_for('main.logout') }}" style="margin-bottom:20px"><button type="submit">Sign out</button></form>
+{% endblock %}
