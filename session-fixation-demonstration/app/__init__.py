@@ -1,14 +1,5 @@
 """
 Session-Fixation Lab - Flask application factory.
-
-    create_app("secure")      -> all mechanisms on
-    create_app("vulnerable")  -> all mechanisms off
-    create_app(overrides={...}) -> any custom combination (used by --ablation)
-
-The session layer is written by hand (before_request / after_request) rather
-than hidden inside a Flask SessionInterface so that every security decision
-- where the ID comes from, when it is rotated, when it is destroyed, which
-cookie attributes are set - is a visible, single line of code.
 """
 
 import copy

@@ -9,30 +9,27 @@ every session-security control can be switched on or off. The same code runs in 
 
 ---
 
-## Quick start (≈2 minutes)
+## Quick start
 
 ```bash
 python -m venv .venv && source .venv/bin/activate           # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-python -m attacks.run_matrix                                 # attack × profile comparison table
-pytest -q                             # 21 tests: secure blocks everything; each weak profile breaks
+pip install -r requirements.txt                             # Installs all of the needed packages
 ```
 
 Run the web app in a browser:
 
 ```bash
-python run.py --profile vulnerable --port #Specify port number after the --port flag
-python run.py --profile rotate_no_invalidate --port # Specify port number here #second terminal
-python run.py --profile secure     --port #Specify port number here     # third terminal 
+python run.py --profile vulnerable --port #Specify port number after the --port flag (If no PORT is specified it defaults to port 8080!)
+python run.py --profile rotate_no_invalidate --port # Specify port number here (Take first port and add 1) #second terminal
+python run.py --profile secure     --port #Specify port number here (Take first port and add 2)     # third terminal  
+#If you are wanting to run all three of these web apps within the browser at the same time at the later steps in the demonstration you should have a total of five terminals open!
 ```
 
-Open **http://localhost:5000** (use `localhost`, not `127.0.0.1`).
+Open **http://localhost:your_port_number** (use `localhost`, DO NOT use the loopback address).
 Demo login: `alice` / `located in app/users.py`. For the 6-digit code run `python tools/totp_now.py alice`
 The red/green banner shows the active profile, the current **session fingerprint**
 (SHA-256 of the ID, first 10 hex chars), and the auth level. With rotation on you can watch
 the fingerprint change after the password step and again after MFA.
-
 ---
 
 
@@ -53,17 +50,26 @@ Defined in [`app/config.py`](app/config.py). Each is one combination of flags.
 For purposes of the demonstration we are going to run with three profiles specifically ("Secure", "Vulnerable", and "Rotate_no_Invalidate")
 ---
 
-## Live demo (for the presentation)
+## Live demonstration (Specifically for the intentionally vulnerable designed user pofile) 
+Make sure you are in the right directory first. When you clone this repository and try to run this demonstration make sure you are in the directory C:\"initial directory of download"\session-fixation-lab\Session-Fixation-Final-Project\session-fixation
 ```bash
 # Terminal 1
-python run.py --profile vulnerable --port 5000
+python run.py --profile vulnerable --port your_port_number
 # Terminal 2: you play the attacker
-python -m attacks.live_fixation --port 5000 --profile vulnerable
+python -m attacks.live_fixation --port your_port_number --profile vulnerable 
+# python -m attacks.live_fixation --port your_port_number + 1 --profile rotate_no_invalidate --mode cookie --transfer your_port_number (Second attack)
+# python -m attacks.live_fixation --port your_port_number + 2 --profile secure --mode cookie --transfer your_port_number (Third attack) 
+
+#The other two attacks are commented out and if you are wanting to run through these as well 
+
+# Terminal 3: Once prompted to authenticate as the user alice run this command to generate a six-digit TOTP code 
+python tools/totp_now.py alice
 ```
 After running these two commands on separate terminals (First Command starts the application via LocalHost, Second is from the attacker side)
-1. The script prints a link like `http://localhost:5000/login?sid=…`.
-2. Open it in a **private window** (the victim) and log in as alice + TOTP.
-3. Press Enter in Terminal 2: the attacker is now on alice's dashboard.
+1. The script prints a link like `http://localhost:your_port_number/login?sid=…`.
+2. Open the link inside of a private browser window of your choice (incognito, firefox inprivate, etc.) and log in as alice.  
+3. Make sure to run "python tools/totp_now.py alice" after initially logging in
+4. Press Enter in Terminal 2: the attacker is now on alice's dashboard.
 
 ## Repository layout
 
@@ -81,7 +87,7 @@ attacks/
   run_matrix.py      comparison matrix, ablation, traces
   live_fixation.py   attacker script against a running server
 tests/test_security.py
-tools/totp_now.py
+tools/totp_now.py    Generates the TOTP that is currently in use for the respective user
 ```
 
 ## Limitations
