@@ -55,6 +55,7 @@ Make sure you are in the right directory first. When you clone this repository a
 ```bash
 # Terminal 1
 python run.py --profile vulnerable --port your_port_number
+python run.py --profile vulnerable --port your_port_number
 # Terminal 2: you play the attacker
 python -m attacks.live_fixation --port your_port_number --profile vulnerable 
 # python -m attacks.live_fixation --port your_port_number + 1 --profile rotate_no_invalidate --mode cookie --transfer your_port_number (Second attack)
