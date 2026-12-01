@@ -1,12 +1,8 @@
 """
-Security profiles ("states") for the multi-state comparison.
-
 Every security control in the app is behind exactly one flag, so each
-profile is just a different combination of flags. The attack harness
-(attacks/run_matrix.py) runs every attack against every profile and prints
-a comparison matrix; --ablation turns off one flag at a time from SECURE.
+profile is just a different combination of flags
 
-Mechanism map (see README "Mechanisms"):
+Mechanism map:
   M1 (primary)    Session-ID lifecycle: CSPRNG IDs, strict mode, rotation
                   with invalidation, server-side logout, timeouts
   M2 (supporting) MFA authentication state machine: step gating, attempt
@@ -17,7 +13,7 @@ Mechanism map (see README "Mechanisms"):
 # ---------------------------------------------------------------------------
 # Flags
 # ---------------------------------------------------------------------------
-# M1 - Session-ID lifecycle
+# Session-ID lifecycle
 #   ID_GENERATOR            "csprng"  -> secrets.token_urlsafe(32)  (256-bit, os.urandom)
 #                           "mt_time" -> random.Random(seed=int(time.time())) (MISUSE)
 #   STRICT_SID              reject IDs the server never issued (no "adoption")
@@ -27,13 +23,13 @@ Mechanism map (see README "Mechanisms"):
 #                           session_regenerate_id(false) misuse)
 #   SERVER_SIDE_LOGOUT      delete the server record on logout (not just the cookie)
 #   IDLE_TIMEOUT_S / ABSOLUTE_TIMEOUT_S   None disables
-# M2 - MFA state machine
+# MFA state machine
 #   MFA_GATE                protected pages require auth_level == "mfa"
 #                           (False == only checks that a user is set -> step skip)
 #   MFA_MAX_ATTEMPTS        None disables (unlimited OTP guessing)
 #   MFA_REPLAY_PROTECTION   refuse an OTP time-step that was already used (RFC 6238 s5.2)
 #   ROTATE_ON_MFA           issue a new ID when the MFA step succeeds
-# M3 - Cookie hardening
+# Cookie hardening
 #   COOKIE_HTTPONLY / COOKIE_SECURE / COOKIE_SAMESITE
 
 SECURE = dict(
@@ -56,7 +52,7 @@ SECURE = dict(
 )
 
 VULNERABLE = dict(
-    ID_GENERATOR="csprng",          # IDs are random; the bug is the *lifecycle*
+    ID_GENERATOR="csprng",         
     STRICT_SID=False,
     ACCEPT_URL_SID=True,
     ROTATE_ON_LOGIN=False,
@@ -73,7 +69,7 @@ VULNERABLE = dict(
     COOKIE_SAMESITE=None,
     BIND_SESSION=False,
 )
-
+#Initialization of all of the respectable profiles that can be utilized after the --profile flag
 PROFILES = {
     # Baseline: every control off.
     "vulnerable": VULNERABLE,
@@ -107,7 +103,7 @@ ABLATION_OFF_VALUES = {
     "BIND_SESSION": False
 }
 
-
+#Fetching the respective user profile (If profile is not included a SystemExit is raised
 def get_profile(name: str) -> dict:
     if name not in PROFILES:
         raise SystemExit(f"Unknown profile {name!r}. Choose from: {', '.join(PROFILES)}")
