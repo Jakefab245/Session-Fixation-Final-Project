@@ -72,6 +72,8 @@ After running these two commands on separate terminals (First Command starts the
 3. Make sure to run "python tools/totp_now.py alice" after initially logging in
 4. Press Enter in Terminal 2: the attacker is now on alice's dashboard.
 
+If you choose to run the other two commented out attacks, there are instructions within the command line that walk you ("Attacker") through performing the necessary steps
+
 ## Repository layout
 
 ```
