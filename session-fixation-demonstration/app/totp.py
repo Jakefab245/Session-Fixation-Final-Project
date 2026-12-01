@@ -21,7 +21,7 @@ def timestep(now=None) -> int:
 
 
 def now_code(secret_b32: str, now=None) -> str:
-    return hotp(secret_b32, timestep(now))
+    return hotp(secret_b32, timestep(now)) #By using the timestamp instead of counter, this is the implementation of TOTP that we utilize
 
 
 def verify(secret_b32: str, code: str, window: int = 1, now=None):
