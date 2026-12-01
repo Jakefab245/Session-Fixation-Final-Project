@@ -51,7 +51,7 @@ For purposes of the demonstration we are going to run with three profiles specif
 ---
 
 ## Live demonstration (Specifically for the intentionally vulnerable designed user pofile) 
-Make sure you are in the right directory first. When you clone this repository and try to run this demonstration make sure you are in the directory C:\"initial directory of download"\session-fixation-lab\Session-Fixation-Final-Project\session-fixation
+Make sure you are in the right directory first. When you clone this repository and try to run this demonstration make sure you are in the directory C:\"initial directory of download"\Session-Fixation-Final-Project\session-fixation-demonstration
 ```bash
 # Terminal 1
 python run.py --profile vulnerable --port your_port_number
